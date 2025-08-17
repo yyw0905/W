@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上傳照片</title>
+</head>
+<body style="font-family:sans-serif; text-align:center; padding:20px;">
+  <h2>請選擇照片來源</h2>
+  
+  <!-- 拍照 -->
+  <p>
+    <label>
+      <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleFile(this)">
+      <button style="padding:10px 20px; font-size:16px;">📷 拍照</button>
+    </label>
+  </p>
+  
+  <!-- 從相簿選擇 -->
+  <p>
+    <label>
+      <input type="file" accept="image/*" style="display:none;" onchange="handleFile(this)">
+      <button style="padding:10px 20px; font-size:16px;">🖼 從相簿選擇</button>
+    </label>
+  </p>
+
+  <script>
+    function handleFile(input) {
+      if (input.files.length > 0) {
+        alert("已選擇檔案：" + input.files[0].name);
+        // 這裡你可以把檔案傳到伺服器，或是用 LIFF SDK 回傳給 LINE Bot
+      }
+    }
+  </script>
+</body>
+</html>
